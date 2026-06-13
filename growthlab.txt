@@ -1,0 +1,1056 @@
+Crie um site completo em HTML, CSS e JavaScript — uma Calculadora de
+Tráfego Pago chamada "GrowthLab". O site deve ser uma single-page
+application com múltiplas seções, formulário em blocos (tela única, sem
+steps), gráficos animados e integração com a API da Anthropic (Claude)
+para gerar a recomendação estratégica de mídia paga.
+
+O público-alvo são empreendedores e donos de negócio sem conhecimento
+técnico de marketing. Por isso: toda vez que um termo técnico aparecer
+(CPA, CAC, LTV, pixel, remarketing, funil, CPM, CPC, ROI, B2B, B2C,
+taxa de conversão, fase do funil), exibir ao lado um ícone de
+informação — círculo pequeno com "i" centralizado, cor --accent-3 —
+que ao receber hover exibe um tooltip flutuante com a explicação em
+linguagem simples. O tooltip deve aparecer acima do ícone com animação
+fade-in, fundo escuro (#2A2A2A), texto branco, fonte 12px, max-width
+220px, border-radius 8px, padding 8px 12px, seta apontando para o
+ícone. Implementar via CSS :hover + position absolute, sem JavaScript.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎨  IDENTIDADE VISUAL — PAPER CRAFT + UI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Estética geral: "Paper craft + UI digital". Fundo bege/kraft orgânico
+misturado com componentes de interface limpos. Sensação de uma lousa ou
+caderno de estratégia com anotações manuscritas sobrepostas a um
+dashboard moderno. Caloroso, confiável, profissional mas acessível.
+
+CSS variables obrigatórias em :root:
+  --bg-principal:    #E1D2AA   (fundo kraft/bege principal)
+  --bg-surface:      #EEECE6   (cards, painéis, superfícies elevadas)
+  --bg-surface2:     #F7F5F0   (fundos internos de inputs, areas leves)
+  --accent-1:        #F26029   (laranja — CTAs principais, botões, destaques)
+  --accent-2:        #539FFD   (azul médio — links, badges, highlights)
+  --accent-3:        #6E918F   (verde-acinzentado — tooltips, ícones info)
+  --accent-4:        #94BACC   (azul claro — backgrounds de destaque suave)
+  --accent-5:        #EE76A0   (rosa — alertas, tags especiais)
+  --accent-dark:     #2A4D4B   (verde escuro — textos sobre fundos claros,
+                                navbar, footer)
+  --text-primary:    #1A1A1A
+  --text-muted:      #6B6B5A
+  --border-color:    rgba(42,77,75,0.12)
+  --shadow-card:     0 2px 16px rgba(42,77,75,0.10)
+  --google-color:    #4285f4
+  --meta-color:      #1877f2
+  --tiktok-color:    #ff0050
+  --linkedin-color:  #0077b5
+  --youtube-color:   #ff0000
+
+Tipografia (importar do Google Fonts — todas as variantes necessárias):
+  - Display / H1 / H2: "Tilt Warp" — bold, grandes, impactantes
+  - Corpo / parágrafos / labels / UI: "Bricolage Grotesque" — weight
+    300, 400, 500, 600, 700
+  - Mono / métricas / números / KPIs: "Space Mono" — weight 400, 700
+
+Regra tipográfica:
+  H1: Tilt Warp 700, clamp(40px, 6vw, 80px), letter-spacing -2px
+  H2: Tilt Warp 700, clamp(28px, 4vw, 48px), letter-spacing -1px
+  H3: Bricolage Grotesque 700, 22px
+  Body: Bricolage Grotesque 400, 16px, line-height 1.65
+  Labels: Bricolage Grotesque 600, 11px, uppercase, letter-spacing 0.8px
+  Números/KPIs: Space Mono 700
+
+Elementos decorativos obrigatórios — implementar todos:
+
+1. TEXTURA DE PAPEL no background:
+   Aplicar sobre --bg-principal via SVG inline com feTurbulence
+   (baseFrequency 0.65, numOctaves 4, opacity 0.06). Efeito de grain
+   analógico sutil que remete a papel kraft real.
+
+2. ELEMENTOS SVG MANUSCRITOS — criar inline os seguintes SVGs e
+   posicioná-los de forma decorativa em seções específicas:
+   - Seta curva estilo caligrafia (espessura variável, stroke #2A4D4B,
+     opacity 0.35) — usar no hero apontando do título para os cards,
+     e na seção "Como funciona" entre os passos
+   - Sublinhado ondulado (stroke #F26029, opacity 0.6, stroke-width 3)
+     — aplicar sob palavras-chave nos títulos H1 e H2
+   - Estrela de 5 pontas estilo desenho à mão (stroke #F26029,
+     fill none, opacity 0.5) — 2 unidades flutuando no hero
+   - Círculo rabiscado (stroke #6E918F, fill none, opacity 0.4) —
+     envolve badges ou números de destaque
+
+3. POST-ITS decorativos — 4 ao longo da página:
+   Implementar como divs com:
+   background: #FFF9C4 (amarelo) ou #C8E6C9 (verde claro)
+   padding: 12px 16px, border-radius: 2px
+   box-shadow: 3px 3px 8px rgba(0,0,0,0.15)
+   font-family: "Bricolage Grotesque", cursive-feel via font-style italic
+   transform: rotate(-2deg) ou rotate(1.5deg) alternando
+   font-size: 13px, color: #2A2A2A
+   Posicionamento: absolute sobre cards ou seções, z-index elevado
+   Post-it 1 (hero, sobre gráfico): "mix recomendado! ✓"
+   Post-it 2 (como funciona): "simples, rápido e inteligente!"
+   Post-it 3 (resultado): "dados que viram decisão!"
+   Post-it 4 (hero, métricas): "alto potencial! ⭐"
+
+4. PADRÃO DE FUNDO — grid de pontos:
+   background-image: radial-gradient(circle, rgba(42,77,75,0.15) 1px,
+   transparent 1px), background-size: 28px 28px
+   Aplicar em seções alternadas (não em todas) com opacity 0.4
+
+5. LINHA DECORATIVA nos cards:
+   Border-top: 3px solid com gradiente linear de --accent-1 para
+   --accent-2 nos cards de resultado e destaque
+
+Animações obrigatórias:
+
+- Fade-up ao entrar no viewport: todas as seções, cards e elementos
+  usam IntersectionObserver. Ao entrar: opacity 0→1 + translateY
+  24px→0, duration 0.6s, ease cubic-bezier(0.16,1,0.3,1).
+  Aplicar animation-delay escalonado nos filhos (0.05s entre cada).
+
+- Hover nos cards: transform translateY(-4px), box-shadow aumenta,
+  transition 0.25s ease. Nos cards de plataforma também border-color
+  muda para a cor da plataforma.
+
+- Barras de gráfico: animam de width 0 até o valor final em 1.2s
+  cubic-bezier(0.16,1,0.3,1) quando o resultado aparece.
+
+- Contador numérico nas métricas KPI: contagem de 0 até valor final
+  em 1.5s com easing easeOutCubic ao resultado aparecer.
+
+- Loading screen: spinner com borda dupla animada (border-top: accent-1,
+  border-right: accent-2) + 5 etapas de texto aparecendo sequencialmente
+  a cada 800ms com fade-in.
+
+- Gráfico de rosca (donut): fatias crescem de 0° em arco animado.
+
+- Gráfico de linha: linha se desenha da esquerda para direita via
+  stroke-dashoffset animation em 1.5s.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🗂️  ESTRUTURA COMPLETA DO SITE — SEÇÃO POR SEÇÃO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+─────────────────────────────────────────────
+1. NAVBAR FIXA
+─────────────────────────────────────────────
+
+Posição: fixed top 0, width 100%, z-index 1000.
+Altura: 64px.
+Padding: 0 40px.
+Background inicial: rgba(225,210,170,0.85) com backdrop-filter blur(12px).
+Ao rolar >60px: background muda para rgba(238,236,230,0.97) com
+box-shadow 0 2px 20px rgba(42,77,75,0.12). Transição 0.3s.
+Border-bottom: 1px solid var(--border-color).
+
+LOGO (esquerda):
+  Ícone SVG inline — criar um ícone de gráfico de barras ascendente
+  estilizado, traços grossos arredondados, 3 barras, cor --accent-1
+  (#F26029), dentro de um quadrado com border-radius 10px e fundo
+  --accent-dark (#2A4D4B). Tamanho do container: 36x36px.
+  Ao lado do ícone, em coluna:
+    Linha 1: "GrowthLab" — Tilt Warp 700, 20px, color --accent-dark
+    Linha 2: "A calculadora de tráfego paga aplicada aos seus objetivos"
+             — Bricolage Grotesque 400, 10px, color --text-muted,
+             letter-spacing 0.3px
+
+Links de navegação (centro):
+  "Início | Como funciona | Parâmetros | Plataformas | Simulador | Resultado"
+  Bricolage Grotesque 500, 14px, color --text-muted.
+  Hover: color --accent-dark, com underline ondulado em --accent-1
+  (usar text-decoration com SVG ou border-bottom com border-image).
+  Link ativo (seção visível): color --accent-dark, peso 600.
+
+Botão CTA (direita):
+  "Simular agora →"
+  Background: --accent-1 (#F26029), color white
+  Bricolage Grotesque 600, 14px
+  Padding: 10px 22px, border-radius: 99px
+  Hover: background escurece 10%, transform translateY(-1px)
+  Box-shadow: 0 4px 16px rgba(242,96,41,0.35)
+
+Mobile (abaixo de 768px):
+  Links e CTA somem. Aparece ícone hambúrguer (3 linhas horizontais,
+  cor --accent-dark, 24px).
+  Ao clicar: drawer desliza da direita com todos os links em coluna,
+  background --bg-surface, padding 32px 24px, largura 280px.
+  Overlay escuro semitransparente sobre o resto da página.
+  Botão fechar (×) no canto superior direito do drawer.
+
+─────────────────────────────────────────────
+2. SEÇÃO HERO (acima da dobra)
+─────────────────────────────────────────────
+
+Layout: duas colunas (60% / 40%) com gap 48px.
+Padding: 120px 40px 80px (topo compensa navbar).
+Background: --bg-principal com textura de papel e grid de pontos.
+
+COLUNA ESQUERDA:
+  Badge no topo:
+    Pill com border 1px --accent-dark opacity 0.3, background
+    rgba(42,77,75,0.06), padding 6px 14px, border-radius 99px.
+    Conteúdo: ponto verde animado (pulse) + "Powered por IA ·
+    Benchmarks reais do mercado brasileiro"
+    Bricolage Grotesque 500, 12px, color --accent-dark.
+
+  H1 — Tilt Warp 800, clamp(40px,5.5vw,72px), color --text-primary,
+  letter-spacing -2px, line-height 1.05:
+    "Invista melhor no seu tráfego e monte um portfólio de
+    [sublinhado ondulado SVG abaixo] mídia ideal."
+    A palavra "mídia ideal." deve estar em --accent-1 (#F26029).
+    Seta SVG manuscrita apontando da palavra "ideal" para os cards
+    à direita (visível apenas em desktop).
+
+  Subtítulo — Bricolage Grotesque 400, 18px, color --text-muted,
+  max-width 480px, line-height 1.65, margin-top 20px:
+    "Nossa calculadora analisa seu produto, público, objetivo e
+    orçamento para recomendar os melhores canais de anúncio e a
+    proporção ideal de investimento — com base em dados reais do
+    mercado brasileiro."
+
+  Botão CTA grande:
+    "Calcular meu mix de mídia →"
+    Background --accent-1, color white, Tilt Warp 700, 16px
+    Padding: 16px 36px, border-radius: 14px
+    Box-shadow: 0 8px 28px rgba(242,96,41,0.40)
+    Hover: translateY(-3px), sombra aumenta
+    Scroll suave para #simulador ao clicar
+
+  Abaixo do botão: 4 micro-badges em linha:
+    "✓ 100% gratuito" | "✓ Resultado em segundos" |
+    "✓ Sem cadastro" | "✓ Dados reais"
+    Bricolage Grotesque 400, 12px, color --text-muted, gap 16px
+
+COLUNA DIREITA — dois cards empilhados:
+
+  Card A — "Performance projetada (12 meses)":
+    Background --bg-surface, border-radius 20px, padding 20px
+    box-shadow --shadow-card, border-top 3px gradient accent-1→accent-2
+    Canvas API — gráfico de linha suave (bezier):
+      Eixo X: Jan–Dez (labels), Eixo Y: valores em R$
+      Linha cor --accent-1, preenchimento abaixo gradiente
+      accent-1 opaco → transparente
+      Tooltip ao hover: bolinha na linha + caixa com mês e valor
+      Animação: linha se desenha left→right em 1.5s
+      Atualiza com dados reais após resultado da IA
+    Post-it amarelo rotacionado sobre o card: "mix recomendado! ✓"
+
+  Card B — "Distribuição do investimento":
+    Background --bg-surface, border-radius 20px, padding 20px
+    box-shadow --shadow-card
+    Canvas API — gráfico de rosca (donut):
+      Raio externo 70px, raio interno 45px, gap entre fatias 3°
+      Centro: "100%" em Space Mono 700 24px + "Verba alocada"
+      Legenda à direita: cor (bola 8px) + nome + % em cada linha
+      Animação: fatias crescem de 0° em 1.2s ao carregar
+      Hover na fatia: leve elevação (scale 1.03) + exibe valor
+      Atualiza com distribuição real após resultado da IA
+
+  Abaixo dos dois cards — 4 métricas em grid 2x2:
+    Cada métrica: container com background --bg-surface,
+    border-radius 14px, padding 14px 18px, box-shadow leve
+    Valor: Space Mono 700, 26px, cor --accent-dark
+    Label: Bricolage Grotesque 500, 11px, uppercase, --text-muted
+    [ROI Estimado] [CPA Médio ⓘ] [Leads/Conversões] [Alcance Estimado]
+    Post-it verde "alto potencial! ⭐" sobre esta área
+
+  Badge de credibilidade (rodapé do hero):
+    "✓ Plano baseado em dados reais de mercado e nas melhores
+    práticas de mídia paga"
+    Background rgba(42,77,75,0.07), border 1px rgba(42,77,75,0.15)
+    border-radius 99px, padding 8px 18px
+    Bricolage Grotesque 400, 12px, color --accent-dark
+
+─────────────────────────────────────────────
+3. SEÇÃO COPY EDUCATIVA (entre hero e como funciona)
+─────────────────────────────────────────────
+
+Background: --bg-surface com textura de grain suave.
+Max-width: 800px, centralizado, padding 80px 40px.
+
+Título H2 centralizado: "Por que a maioria dos negócios
+investe o valor errado em tráfego pago"
+Tilt Warp 700, cor --accent-dark.
+Sublinhado ondulado SVG em --accent-1 sob "valor errado".
+
+4 parágrafos em Bricolage Grotesque 400, 16px, line-height 1.7,
+color --text-primary, com espaço entre eles de 24px:
+
+Parágrafo 1:
+"Existe um erro que aparece repetidamente nos negócios que chegam
+para consultoria: o valor investido em anúncios não tem relação
+alguma com os objetivos reais do negócio. O empresário escolhe
+um número — R$500, R$1.000, R$2.000 por mês — com base no que
+parece razoável. Não com base no que o negócio precisa para
+crescer de forma viável."
+
+Parágrafo 2:
+"O caminho correto começa pelo fim: quanto você pode pagar para
+conquistar um novo cliente e ainda ter lucro? Isso se chama
+[CPA ⓘ] máximo sustentável — e é a variável que define tudo
+o que vem antes. Se o seu ticket médio é R$2.000 e sua margem
+é 40%, cada cliente gera R$800 de lucro. Se você aceitar investir
+até 30% disso em aquisição, seu [CPA ⓘ] máximo é R$240."
+
+Parágrafo 3:
+"O tráfego pago não tem resultado linear. Os primeiros 30 dias são
+de aprendizado — o algoritmo testa, o custo por lead é mais alto,
+o volume é menor. Quem avalia o retorno do primeiro mês como
+resultado definitivo vai errar feio na decisão de continuar ou não.
+Do segundo mês em diante, com o algoritmo calibrado e o pixel
+treinado, o custo de aquisição pode cair 30% a 50%."
+
+Parágrafo 4:
+"Nossa calculadora projeta exatamente essa evolução — com
+distribuição de canais, orçamento por plataforma e estimativa de
+retorno baseados em benchmarks reais de mais de 500 campanhas
+gerenciadas no Brasil entre 2023 e 2026, cruzados com dados do
+WordStream, Meta for Business e Google Ads."
+
+Caixa de destaque ao final dos parágrafos:
+Background rgba(242,96,41,0.07), border-left 4px solid --accent-1
+border-radius 0 12px 12px 0, padding 16px 20px
+Bricolage Grotesque 400 italic, 15px, cor --accent-dark:
+"⚠️ Honestidade primeiro: se o seu ticket e margem não suportam
+o custo de aquisição do seu segmento, a calculadora vai dizer
+claramente. Melhor saber antes de investir do que depois de
+perder dinheiro."
+
+─────────────────────────────────────────────
+4. SEÇÃO "COMO FUNCIONA"
+─────────────────────────────────────────────
+
+Background: --bg-principal, padding 80px 40px.
+
+Título à esquerda: "Como funciona" — Tilt Warp 700, 42px,
+--accent-dark. Seta SVG manuscrita (stroke --accent-1, opacity 0.7)
+curvando do título para o step 1.
+Tag post-it ao lado: "simples, rápido e inteligente!"
+
+5 passos em linha horizontal (flex, gap 0, conectados por setas
+SVG manuscritas entre eles). Em mobile: coluna vertical.
+
+Cada passo — card com background --bg-surface, border-radius 20px,
+padding 24px 20px, box-shadow --shadow-card, text-align center:
+  Número: círculo 40px, background --accent-dark, color white,
+          Space Mono 700, 16px
+  Ícone: 32px, cor --accent-1, margin 12px auto
+  Título: Bricolage Grotesque 700, 15px, --text-primary
+  Descrição: Bricolage Grotesque 400, 13px, --text-muted, 2 linhas
+
+  Passo 1 — ícone 🏢 "Informe seu negócio"
+    "Conte sobre seu produto, mercado e contexto atual."
+  Passo 2 — ícone 🎯 "Defina seu público"
+    "Quem você quer alcançar e onde ele está."
+  Passo 3 — ícone 💰 "Ajuste o orçamento"
+    "Informe sua verba e defina suas metas de resultado."
+  Passo 4 — ícone 🤖 "Receba a recomendação"
+    "A IA gera o plano de canais com proporção de investimento."
+  Passo 5 — ícone 🚀 "Otimize com dados"
+    "Acompanhe, teste e melhore com os benchmarks do seu segmento."
+
+─────────────────────────────────────────────
+5. SEÇÃO SIMULADOR — FORMULÁRIO PRINCIPAL
+─────────────────────────────────────────────
+
+ID: "simulador". Padding: 80px 40px. Background: --bg-surface
+com textura de grain.
+
+Layout de duas colunas iguais (50%/50%) em desktop.
+Em mobile: coluna única, resultado aparece abaixo do formulário.
+
+COLUNA ESQUERDA — Formulário
+
+Título da coluna: "Simulador de Tráfego Pago"
+Tilt Warp 700, 28px, --accent-dark.
+Subtítulo: "Preencha os campos abaixo para receber sua projeção
+personalizada." Bricolage Grotesque 400, 14px, --text-muted.
+
+Toggle "Modo avançado" — no topo à direita do título:
+  Label: Bricolage Grotesque 500, 13px, --text-muted
+  Toggle: pill deslizante, quando ativo cor --accent-dark
+  Estado salvo em sessionStorage (key: 'growthlab_advanced')
+  Quando ativado: revelar campos de modo avançado com slide-down
+  animado (max-height 0→auto, opacity 0→1, 0.4s ease)
+
+O formulário é de TELA ÚNICA (sem steps, sem paginação).
+Dividido em 3 BLOCOS visuais separados por título de seção + linha
+divisória decorativa. Cada bloco tem background --bg-principal,
+border-radius 16px, padding 24px, margin-bottom 20px,
+border 1px solid var(--border-color).
+
+──────────────────────────
+BLOCO 1 — "Sobre o Negócio" (ícone 🏢)
+Campos: 1 a 6
+──────────────────────────
+
+Estilo dos campos:
+  Label: Bricolage Grotesque 600, 11px, uppercase, letter-spacing 0.8px,
+  color --text-muted, margin-bottom 6px. Ícone ⓘ ao lado quando
+  aplicável (posição: inline, vertical-align middle, margin-left 4px).
+  Input/Select: background --bg-surface2, border 1px solid --border-color,
+  border-radius 10px, padding 11px 14px, font Bricolage Grotesque 400 15px,
+  color --text-primary, width 100%.
+  Focus: border-color --accent-2, box-shadow 0 0 0 3px rgba(83,159,253,0.15).
+  Erro: border-color --accent-5, mensagem abaixo em 12px --accent-5.
+
+Campo 1 — Segmento / Nicho *obrigatório*
+  Select com opções:
+    Educação / Infoprodutos | Moda e vestuário | Saúde e bem-estar |
+    Beleza e cosméticos | Alimentação / Food | Tecnologia / SaaS |
+    Finanças e investimentos | Serviços locais | Imóveis | B2B / Empresas |
+    E-commerce geral | Entretenimento | Outro
+  Quando "Outro" selecionado: campo de texto aparece abaixo com
+  animação slide-down (transition max-height 0.3s ease),
+  placeholder "Descreva o seu nicho com detalhes…"
+
+Campo 2 — Tipo de Negócio *obrigatório*
+  Select:
+    Produto físico | Produto digital / Infoproduto | Serviço local
+    presencial | Serviço online remoto | SaaS / Software |
+    E-commerce | App mobile | Consultoria / Mentoria | B2B / Empresas
+
+Campo 3 — Ticket Médio *obrigatório* [ⓘ tooltip: "Valor médio que
+um cliente paga por compra ou contratação. Ex: se você vende um
+curso por R$497, o ticket é R$497."]
+  Input numérico, placeholder "R$ 0,00"
+  Formatar automaticamente como moeda brasileira ao digitar
+  Exibir abaixo em tempo real: "CPA máximo estimado: R$ —"
+  (calculado como ticket × margem × 0.30, se margem preenchida)
+
+Campo 4 — Margem de Lucro *obrigatório*
+  Select:
+    Abaixo de 20% | 20% a 35% | 35% a 50% | 50% a 70% | Acima de 70%
+
+Campo 5 — Meta de Novos Clientes por Mês *obrigatório*
+  Input numérico, placeholder "Ex: 10"
+  Exibir abaixo em tempo real: "Investimento mínimo estimado: R$ —"
+  (calculado como meta × CPA máximo estimado)
+
+Campo 6 — Estágio do Negócio *obrigatório*
+  Select:
+    Iniciando (0–6 meses) | Em crescimento (6m–2 anos) |
+    Consolidado (2–5 anos) | Escalando (5+ anos)
+
+──────────────────────────
+BLOCO 2 — "Seu Público e Campanha" (ícone 👥)
+Campos: 7 a 14
+──────────────────────────
+
+Campos em grid 2 colunas no desktop, 1 coluna no mobile.
+
+Campo 7 — Faixa Etária do Público *obrigatório*
+  Select: 13–17 anos | 18–24 anos | 25–34 anos | 35–44 anos |
+          45–54 anos | 55+ anos | Amplo (todas as faixas)
+
+Campo 8 — Gênero do Público
+  Pills selecionáveis (single select): Feminino | Masculino | Ambos
+
+Campo 9 — Ciclo de Compra [ⓘ tooltip: "Quanto tempo seu cliente
+leva para decidir comprar depois de conhecer seu produto.
+Impulsivo = segundos. Longo = semanas ou meses de pesquisa."]
+  Select: Impulsivo (decide na hora) | Curto (até 1 dia) |
+          Médio (dias a semanas) | Longo (semanas a meses) |
+          Muito longo — B2B (meses)
+
+Campo 10 — B2B ou B2C [ⓘ tooltip: "B2B = você vende para empresas.
+B2C = você vende direto para o consumidor final."]
+  Pills (single select): B2B (vendo para empresas) |
+                          B2C (vendo para pessoas) | Ambos
+
+Campo 11 — Criativos Disponíveis [ⓘ tooltip: "Criativos são os
+materiais do anúncio: fotos, vídeos e textos. Algumas plataformas
+como TikTok e Reels exigem obrigatoriamente vídeo."]
+  Pills (multi-select, marcação independente):
+    🎬 Vídeos | 🖼️ Imagens/Fotos | ✍️ Texto/Copy | ❌ Nenhum ainda
+  Quando "Nenhum ainda" selecionado: desmarcar os outros.
+  Quando outros selecionados: desmarcar "Nenhum ainda".
+
+Campo 12 — Nível de Consciência da Marca [ⓘ tooltip: "O quanto
+as pessoas já conhecem sua empresa ou produto. Quem ainda não te
+conhece precisa de campanhas de descoberta. Quem já conhece
+precisa apenas de um empurrão para comprar."]
+  Pills (single select): 🌑 Ninguém me conhece |
+                          🌓 Pouco conhecida | 🌕 Já sou conhecido
+
+Campo 13 — Tem Site ou Landing Page Funcionando?
+  Toggle visual Sim / Não
+  Se Não: exibir aviso inline em --accent-5:
+  "⚠️ Sem site, algumas plataformas ficam limitadas. Considere
+  criar uma página antes de anunciar."
+
+Campo 14 — Tem Pixel Instalado? [ⓘ tooltip: "O pixel é um código
+que você coloca no site para registrar quem visita e o que faz lá.
+Ele é essencial para criar anúncios precisos e fazer remarketing.
+Sem pixel, a eficiência dos anúncios cai bastante."]
+  Pills (single select): ✅ Sim, configurado | 🔧 Parcialmente |
+                          ❌ Não tenho
+
+──────────────────────────
+BLOCO 3 — "Orçamento e Objetivos" (ícone 💰)
+Campos: 15 a 20
+──────────────────────────
+
+Campo 15 — Objetivo Principal da Campanha *obrigatório*
+  Pills (single select, 3 por linha):
+    🛒 Vendas diretas | 📋 Captação de leads | 🔥 Tráfego para site |
+    💡 Branding / Awareness | 📱 Instalações de App |
+    🔄 Remarketing / Retargeting
+
+Campo 16 — Prazo da Campanha
+  Select: 1 mês (teste) | 3 meses | 6 meses | 12 meses |
+          Prazo indeterminado (contínuo)
+  Quando "Prazo indeterminado": tratar internamente como 12 meses
+  para cálculos de projeção.
+
+Campo 17 — Fase do Funil Prioritária [ⓘ tooltip: "O funil de
+marketing tem 3 fases: Topo (atrair pessoas que ainda não te
+conhecem), Meio (engajar quem já te conhece) e Fundo (converter
+quem já está interessado em comprar). Cada fase usa canais e
+abordagens diferentes."]
+  Pills (single select):
+    🔝 Topo — Atrair novos públicos |
+    ⚡ Meio — Engajar interessados |
+    🎯 Fundo — Converter em venda |
+    🔄 Funil completo
+
+Campo 18 — Base de Remarketing [ⓘ tooltip: "Remarketing é mostrar
+anúncios para pessoas que já visitaram seu site ou interagiram com
+você antes. Quanto maior sua base, mais eficiente fica essa
+estratégia."]
+  Select: Não tenho nenhuma base ainda |
+          Pequena — até 5.000 contatos |
+          Média — 5.000 a 50.000 contatos |
+          Grande — mais de 50.000 contatos
+
+Campo 19 — Histórico com Anúncios
+  Select: Nunca anunciei | Já anunciei mas pausei há +3 meses |
+          Anuncio há menos de 6 meses | Anuncio regularmente há +6 meses
+
+Campo 20 — Quanto quer investir por mês? *obrigatório*
+  Slider único (range input) de R$500 a R$100.000, step R$100
+  Exibir valor selecionado em destaque: Space Mono 700, 28px,
+  --accent-1, atualização em tempo real ao arrastar.
+  Labels abaixo: "R$ 500" à esquerda, "R$ 100k+" à direita.
+  Bricolage Grotesque 500, 12px, --text-muted.
+  Aviso contextual abaixo do slider (atualiza dinamicamente):
+    Se < R$1.500: "💡 Com esta verba recomendamos focar em no
+    máximo 2 plataformas para não diluir o orçamento."
+    Se R$1.500–R$5.000: "✓ Boa verba para trabalhar 2–3 plataformas."
+    Se > R$5.000: "🚀 Orçamento robusto — possível trabalhar mix
+    multicanal completo."
+
+──────────────────────────
+MODO AVANÇADO — campos extras revelados ao ativar o toggle
+(aparecem como BLOCO 4 após o Bloco 3, com badge "Modo Avançado"
+destacado em --accent-2)
+──────────────────────────
+
+Campo 21 — CAC Desejado [ⓘ tooltip: "CAC significa Custo de
+Aquisição de Cliente — quanto você aceita pagar, no máximo, para
+conquistar um novo cliente. Se não souber, deixe em branco e
+calcularemos automaticamente."] — campo opcional, pode ser deixado
+em branco. Input numérico, placeholder "Deixe em branco para
+calcular automaticamente".
+
+Campo 22 — LTV Estimado [ⓘ tooltip: "LTV significa Lifetime Value
+— o valor total que um cliente gera para o seu negócio ao longo de
+todo o relacionamento. Ex: se o cliente compra 3 vezes a R$200,
+o LTV é R$600. Quanto maior o LTV, mais você pode investir para
+conquistar cada cliente."] — campo opcional. Input numérico,
+placeholder "Deixe em branco se não souber".
+
+Campo 23 — Margem de Lucro Percentual
+  Slider 0–100%, exibir % em tempo real.
+
+Campo 24 — Localização do Público
+  Select: Local — minha cidade | Regional — meu estado |
+          Nacional — Brasil inteiro | Internacional
+
+Campo 25 — Contexto Adicional
+  Textarea, 3 linhas, placeholder "Ex: lançamento de produto,
+  promoção sazonal, concorrência muito forte, evento especial…"
+  resize: vertical.
+
+──────────────────────────
+BOTÃO PRINCIPAL (abaixo dos 3 blocos + modo avançado):
+──────────────────────────
+
+"Gerar minha recomendação →"
+Background: --accent-1, color white, Tilt Warp 700, 17px
+Width: 100%, padding: 18px, border-radius: 14px
+Box-shadow: 0 8px 28px rgba(242,96,41,0.40)
+Hover: translateY(-2px), sombra aumenta
+Disabled (campos obrigatórios vazios): opacity 0.5, cursor not-allowed
+
+Abaixo do botão (centralizados):
+"↺ Limpar campos" — link sutil, Bricolage Grotesque 400, 13px,
+--text-muted, underline ao hover.
+"✓ Análise completa em segundos · Gratuito · Sem cadastro"
+Bricolage Grotesque 400, 12px, --text-muted.
+
+COLUNA DIREITA — Resultado "Plano de Mídia Recomendado"
+
+Estado inicial (antes de submeter):
+  Card com background --bg-surface, border-radius 20px, padding 40px,
+  border 2px dashed rgba(42,77,75,0.2), text-align center.
+  Ilustração SVG inline: gráfico de pizza estilizado com "?" no centro.
+  Texto: Tilt Warp 700, 20px, --text-muted:
+  "Seu plano de mídia aparece aqui"
+  Subtexto: "Preencha o formulário ao lado e clique em
+  'Gerar minha recomendação' para receber a análise completa."
+  Bricolage Grotesque 400, 14px, --text-muted.
+
+Estado após resultado: exibir os seguintes blocos em sequência
+com fadeUp animado (stagger 0.1s):
+
+Header do resultado:
+  "Plano de mídia recomendado" — Tilt Warp 700, 22px, --accent-dark
+  Subtítulo: "Baseado em benchmarks reais do mercado brasileiro"
+  Bricolage Grotesque 400, 13px, --text-muted
+  Botão "Salvar plano ↓" — outline, --accent-dark, float right,
+  Bricolage Grotesque 600, 13px. Ao clicar: window.print() com
+  @media print que oculta navbar, formulário, footer e decorativos.
+
+Bloco A — "Alocação de Investimento":
+  Para cada plataforma recomendada (ordenada por % decrescente):
+    Linha com: logo/emoji + nome | barra horizontal animada com a
+    cor da plataforma (de 0→% em 1.2s) | % | R$ valor/mês
+    Bricolage Grotesque 500, 14px.
+  Linha "Total": border-top 2px --accent-dark, bold,
+  Space Mono 700 para os números.
+
+Bloco B — "Justificativa Estratégica" (ícone 🤖):
+  Texto gerado pela IA, Bricolage Grotesque 400, 15px,
+  line-height 1.7. Palavras-chave em negrito + cor --accent-dark.
+  Badge: "✨ Gerado por Claude AI"
+
+Bloco C — "KPIs Projetados":
+  Grid 2×2. Cada célula: background --bg-principal, border-radius 12px,
+  padding 16px. Valor em Space Mono 700, 28px, --accent-dark.
+  Counter animado 0→valor em 1.5s. Label Bricolage Grotesque 500,
+  11px uppercase --text-muted. ⓘ nos termos técnicos.
+  [ROI Estimado ⓘ] [CPA Médio ⓘ] [Conversões est.] [Alcance est.]
+
+Bloco D — "Funil de Marketing Previsto":
+  Canvas API — funil visual: 4 trapézios decrescentes empilhados.
+  Cada etapa com cor diferente (topo mais largo, fundo mais estreito).
+  Label esquerda: nome da etapa. Label direita: número estimado.
+  Abaixo de cada etapa: chips com plataformas responsáveis.
+  Animação: etapas crescem de 0 opacity e height ao aparecer.
+
+Bloco E — "3 Cenários de Resultado":
+  3 cards lado a lado (ou empilhados no mobile):
+  Conservador (fundo cinza) | Realista (fundo --accent-4) |
+  Otimista (fundo --accent-1 suave).
+  Cada card: título do cenário + leads estimados + clientes
+  estimados + ROI + investimento. Space Mono para números.
+
+Bloco F — "Próximos Passos":
+  Lista numerada, Bricolage Grotesque 400, 14px. Ícone de check
+  vazado à esquerda de cada item em --accent-3.
+
+Bloco G — "Alertas" (se houver):
+  Cards com border-left 4px --accent-5, background rgba(238,118,
+  160,0.06). Ícone ⚠️. Bricolage Grotesque 400 italic, 14px.
+
+Bloco H — "Benchmarks do Segmento":
+  3 métricas em linha: CPM Médio | CPC Médio | Taxa de Conversão Média.
+  Background --bg-principal, Space Mono 700 para valores.
+  Subtexto: "Dados de 500+ campanhas gerenciadas no Brasil (2023–2026)"
+
+─────────────────────────────────────────────
+CTA PÓS-RESULTADO — "QUER COLOCAR EM PRÁTICA?"
+─────────────────────────────────────────────
+
+ESTA SEÇÃO É OBRIGATÓRIA. SEM CTA NÃO HÁ CONVERSÃO.
+
+Exibir logo abaixo do resultado, com destaque máximo.
+Background: --accent-dark (#2A4D4B). Border-radius: 20px.
+Padding: 40px. Margin-top: 32px.
+
+Layout duas colunas (60/40):
+
+Coluna esquerda:
+  Badge: "500+ campanhas gerenciadas" — pill branco com texto
+  --accent-dark, Bricolage Grotesque 600, 11px uppercase.
+  H3 — Tilt Warp 700, 26px, color white:
+    "Quer colocar essa projeção em prática?"
+  Parágrafo — Bricolage Grotesque 400, 15px,
+  color rgba(255,255,255,0.8), line-height 1.6:
+    "[NOME DO ESPECIALISTA] é especialista em tráfego pago com
+    mais de 500 campanhas gerenciadas no Brasil. Diagnóstico
+    gratuito de 30 minutos, sem compromisso."
+  Fonte de credibilidade — Bricolage Grotesque 400, 12px,
+  color rgba(255,255,255,0.55):
+    "Benchmarks desta calculadora baseados em campanhas reais
+    (2023–2026) cruzadas com dados do WordStream, Meta for
+    Business e Google Ads."
+
+Coluna direita (centralizada):
+  Foto ou avatar circular do especialista (placeholder: iniciais
+  em círculo --accent-1, 80px).
+  Nome: Bricolage Grotesque 700, 16px, white.
+  Especialidade: Bricolage Grotesque 400, 13px,
+  rgba(255,255,255,0.7).
+
+Botão CTA WhatsApp — abaixo ou ao lado da foto:
+  "💬 Falar com [NOME] sobre minha campanha"
+  Background: #25D366 (verde WhatsApp), color white
+  Tilt Warp 700, 16px, padding: 16px 32px, border-radius: 12px
+  width: 100%, text-align: center
+  Box-shadow: 0 8px 24px rgba(37,211,102,0.35)
+  Hover: translateY(-2px), sombra aumenta
+  Link: href="https://wa.me/[NUMERO]?text=Olá! Usei a calculadora
+  GrowthLab e quero conversar sobre minha campanha." target="_blank"
+  Subtexto abaixo: "Diagnóstico gratuito · 30 minutos · Sem compromisso"
+  Bricolage Grotesque 400, 12px, rgba(255,255,255,0.6), text-align center.
+
+─────────────────────────────────────────────
+6. SEÇÃO "FUNCIONALIDADES INTELIGENTES"
+─────────────────────────────────────────────
+
+Background: --bg-principal, padding 80px 40px.
+Título H2: "Funcionalidades inteligentes" — Tilt Warp 700, --accent-dark.
+Subtítulo: Bricolage Grotesque 400, 16px, --text-muted.
+
+Grid 4 colunas desktop / 2 tablet / 1 mobile. 8 cards:
+Cada card: background --bg-surface, border-radius 16px, padding 24px,
+box-shadow --shadow-card. Hover: translateY(-4px).
+Ícone 32px (emoji ou SVG) + H3 Bricolage Grotesque 700, 15px +
+Descrição Bricolage Grotesque 400, 13px, --text-muted.
+
+  1. 📊 Simulador de ROI — "Projeções baseadas em métricas reais."
+  2. ⚖️ Comparação entre plataformas — "Custos, alcance e performance."
+  3. 🩺 Diagnóstico de maturidade digital — "Avalie seu nível atual."
+  4. 🕘 Histórico de simulações — "Salve e compare simulações."
+  5. 📄 Exportar plano em PDF — "Plano completo para download."
+  6. ✨ Sugestões de otimização — "Insights automáticos personalizados."
+  7. 🎚️ Modo iniciante e avançado — "Adapta ao seu nível."
+  8. 📈 Benchmark do segmento — "Compare com o mercado."
+
+Badge flutuante sobre o card 8: "⚠️ Alerta de verba mal distribuída"
+background --accent-5, color white, border-radius 99px, font 10px.
+
+─────────────────────────────────────────────
+7. SEÇÃO "PLATAFORMAS RECOMENDADAS"
+─────────────────────────────────────────────
+
+Background: --bg-surface, padding 80px 40px.
+Título H2: "Plataformas e quando indicar" — Tilt Warp 700.
+
+5 cards horizontais em flex wrap:
+Cada card: background --bg-principal, border-radius 16px,
+padding 20px 24px, flex 1 minmax(180px,1fr).
+Hover: border-color da plataforma, translateY(-3px).
+
+Logo/ícone oficial (SVG inline ou emoji) + nome em Tilt Warp 700,
+18px + descrição Bricolage Grotesque 400, 13px, --text-muted +
+tag pill com o tipo (cor da plataforma).
+
+  Google Ads — ícone 🔍 — "Intenção de compra. Buscas ativas.
+  Fundo de funil." — tag: "Alta Intenção"
+  Meta Ads — ícone 📘 — "Descoberta, branding, e-commerce,
+  remarketing." — tag: "Descoberta"
+  TikTok Ads — ícone 🎵 — "Público jovem, vídeo curto,
+  viralização." — tag: "Jovem / Visual"
+  LinkedIn Ads — ícone 💼 — "B2B, público profissional,
+  ticket alto." — tag: "B2B"
+  YouTube Ads — ícone ▶️ — "Awareness, educação,
+  demonstração de produto." — tag: "Vídeo / Awareness"
+
+─────────────────────────────────────────────
+8. SEÇÃO "O QUE A CALCULADORA ANALISA"
+─────────────────────────────────────────────
+
+Background: --bg-principal, padding 60px 40px, text-align center.
+Título H2: "O que a calculadora analisa" — Tilt Warp 700.
+
+Nuvem de pills/badges em flex wrap centralizado, gap 10px:
+Cada pill: background --bg-surface, border 1px --border-color,
+border-radius 99px, padding 8px 18px, Bricolage Grotesque 500, 14px.
+Hover: background --accent-dark, color white, translateY(-2px).
+
+Pills: Intenção de compra | Estágio do negócio | Verba disponível |
+Objetivo principal | Comportamento do público | Presença digital |
+Ticket médio | Ciclo de compra | Autoridade da marca |
+Histórico de anúncios | Criativos disponíveis | Fase do funil |
+Base de remarketing | Concorrência do segmento |
+Maturidade digital | Meta de clientes
+
+─────────────────────────────────────────────
+9. FOOTER
+─────────────────────────────────────────────
+
+Background: --accent-dark (#2A4D4B). Color: rgba(255,255,255,0.8).
+Padding: 60px 40px 32px.
+
+Grid 4 colunas desktop / 2 tablet / 1 mobile. Gap 48px.
+
+Col 1 — Logo + identidade:
+  Logo GrowthLab (mesma da navbar mas versão branca)
+  "Dados. Estratégia. Resultado." — Bricolage Grotesque 400 italic,
+  14px, rgba(255,255,255,0.6).
+  Ícones sociais: Instagram | LinkedIn | YouTube | Email
+  (SVG inline 20px, hover: color white, escala 1.1)
+
+Col 2 — Navegação:
+  Título: Bricolage Grotesque 700, 11px uppercase, white.
+  Links: Início | Como funciona | Plataformas | Simulador | Resultado
+  Bricolage Grotesque 400, 14px, rgba(255,255,255,0.65).
+  Hover: white.
+
+Col 3 — Links Úteis:
+  Parâmetros | Plataformas | Cases | Blog | FAQ
+  (mesmo estilo)
+
+Col 4 — Sobre o Projeto:
+  Texto curto Bricolage Grotesque 400, 13px,
+  rgba(255,255,255,0.6), line-height 1.6:
+  "[TEXTO SOBRE O PROJETO]"
+
+Rodapé do footer (border-top 1px rgba(255,255,255,0.1),
+padding-top 24px, margin-top 40px):
+  Flex space-between.
+  Esquerda: "© 2024 GrowthLab · Todos os direitos reservados."
+  Bricolage Grotesque 400, 12px, rgba(255,255,255,0.4).
+  Direita: "Privacidade · Termos de uso"
+  (mesmo estilo, links com hover white)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🧠  ENGINE DE IA — CLAUDE API
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Endpoint: POST https://api.anthropic.com/v1/messages
+Model: claude-sonnet-4-20250514
+Max tokens: 1500
+
+System prompt da IA (enviar como string no campo "system"):
+
+"Você é um especialista sênior em mídia paga e performance marketing
+no Brasil com 10+ anos de experiência e mais de 500 campanhas
+gerenciadas. Analise o perfil do anunciante e retorne APENAS um JSON
+válido, sem markdown nem texto extra, com este schema exato:
+{
+  'diagnostico': {
+    'viabilidade': 'alta' | 'media' | 'baixa',
+    'justificativa': string (2 frases honestas)
+  },
+  'cpaMaximo': string (valor em R$ calculado ou estimado),
+  'plataformas': [
+    {
+      'nome': string,
+      'emoji': string,
+      'cor': string (hex),
+      'percentual': number (soma = 100),
+      'valorMensal': number,
+      'motivo': string (2-3 frases estratégicas),
+      'cpmEstimado': string,
+      'cpcEstimado': string,
+      'melhorPara': string
+    }
+  ],
+  'analise': string (4-6 linhas estratégicas, linguagem clara),
+  'kpis': {
+    'roiEstimado': string,
+    'cpaMedio': string,
+    'conversoes3m': string,
+    'alcanceEstimado': string
+  },
+  'cenarios': {
+    'conservador': {
+      'investimento': string, 'leads': string,
+      'clientes': string, 'roi': string
+    },
+    'realista': {
+      'investimento': string, 'leads': string,
+      'clientes': string, 'roi': string
+    },
+    'otimista': {
+      'investimento': string, 'leads': string,
+      'clientes': string, 'roi': string
+    }
+  },
+  'projecaoMeses': [
+    { 'mes': 1, 'descricao': 'Aprendizado', 'leads': number,
+      'cpa': number, 'nota': string },
+    { 'mes': 2, 'descricao': 'Otimizacao',  'leads': number,
+      'cpa': number, 'nota': string },
+    { 'mes': 3, 'descricao': 'Escala',      'leads': number,
+      'cpa': number, 'nota': string }
+  ],
+  'funnelDistribuicao': {
+    'alcance':  { 'numero': string, 'plataformas': string[] },
+    'cliques':  { 'numero': string, 'plataformas': string[] },
+    'leads':    { 'numero': string, 'plataformas': string[] },
+    'vendas':   { 'numero': string, 'plataformas': string[] }
+  },
+  'funnelEtapas': { 'topo': string[], 'meio': string[], 'fundo': string[] },
+  'proximosPassos': string[] (4-5 itens acionáveis e específicos),
+  'alertas': string[] (0-3 riscos reais, pode ser array vazio),
+  'checklistPreCampanha': string[] (5-6 itens do que preparar),
+  'benchmarkSegmento': {
+    'cplMedio': string, 'cpcMedio': string,
+    'cpmMedio': string, 'taxaConversaoMedia': string
+  }
+}
+Regras obrigatórias:
+- Percentuais somam exatamente 100
+- Ordene plataformas da maior para menor percentual
+- Inclua de 2 a 5 plataformas (somente as relevantes)
+- Orçamento < R$1.500: máximo 2 plataformas
+- LinkedIn apenas se B2B E ticket > R$500
+- TikTok apenas se público até 35 anos OU produto visual
+- Se CAC e LTV não informados: estimar com base no segmento e ticket
+- CPM/CPC devem refletir benchmarks reais do mercado BR (2024-2025)
+- Linguagem acessível, sem jargão excessivo"
+
+User prompt: construir dinamicamente com todos os campos preenchidos,
+estruturados nestas seções:
+
+NEGÓCIO: segmento (+ nicho livre se Outro), tipo de negócio, ticket
+médio, margem de lucro, meta de clientes/mês, estágio do negócio.
+
+PÚBLICO: faixa etária, gênero, ciclo de compra, B2B ou B2C,
+criativos disponíveis, consciência da marca, tem site, tem pixel.
+
+OBJETIVO E ORÇAMENTO: objetivo principal, prazo, fase do funil,
+base de remarketing, histórico com anúncios, orçamento mensal.
+
+MODO AVANÇADO (se preenchido): CAC desejado, LTV estimado, margem %,
+localização, contexto adicional.
+
+Loading screen (exibir sobre tela inteira com overlay
+rgba(225,210,170,0.97)):
+  Logo GrowthLab centralizado
+  Spinner: ring 72px, border-top --accent-1, border-right --accent-2
+  animation spin 1s linear infinite
+  Título: Tilt Warp 700, 24px: "Analisando seu perfil…"
+  5 etapas em card --bg-surface, aparecem sequencialmente 800ms:
+    ⚙️ Analisando segmento e produto
+    👥 Cruzando dados de público
+    📊 Calculando benchmarks por plataforma
+    🎯 Gerando distribuição de orçamento
+    ✨ Finalizando recomendação
+
+Fallback local (API indisponível):
+  - B2B → Google 45% + LinkedIn 35% + Meta 20%
+  - Orçamento < R$1.500 → Meta 65% + Google 35%
+  - Público jovem < 25 anos → TikTok 35% + Meta 40% + Google 25%
+  - Padrão → Meta 40% + Google 35% + TikTok 15% + YouTube 10%
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊  GRÁFICOS — CANVAS API PURO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Todos os gráficos via Canvas API, zero dependências externas.
+
+Gráfico 1 — Linha no hero (Card A):
+  Dados iniciais: curva ascendente genérica de R$2k a R$18k em 12m.
+  Linha cor --accent-1, espessura 2.5px, bezier suave.
+  Preenchimento: gradiente vertical --accent-1 opacity 0.15 → 0.
+  Eixos: labels meses + valores R$ em Space Mono 11px --text-muted.
+  Tooltip: ao hover, linha vertical tracejada + bolinha na curva +
+  caixa com mês e valor. Background #2A2A2A, color white.
+  Animação: stroke-dashoffset de comprimento total → 0 em 1.8s ease.
+  Após resultado: reanima com dados reais da IA.
+
+Gráfico 2 — Donut no hero (Card B):
+  Dados iniciais: distribuição genérica 5 plataformas.
+  Gap entre fatias: 3°. Hover: fatia cresce 8px para fora.
+  Centro: "100%" Space Mono 700 22px + "Verba alocada" 11px.
+  Legenda: bola 8px + nome 13px + % em Space Mono 700 → à direita.
+  Animação: each fatia de 0° ao ângulo final em 1.2s staggered.
+  Após resultado: reanima com dados reais.
+
+Gráfico 3 — Barras horizontais no resultado:
+  Uma barra por plataforma, cor da respectiva plataforma (--vars).
+  Barra height 32px, border-radius 6px. Label nome à esquerda 140px.
+  Label % + R$ à direita. Animação width 0→% em 1.2s.
+
+Gráfico 4 — Funil no resultado:
+  4 trapézios decrescentes. Topo 100% largura, fundo 30% largura.
+  Cores por etapa: --accent-1 | --accent-2 | --accent-3 | --accent-4.
+  Texto dentro: etapa + número estimado. Label plataformas abaixo.
+  Animação: height 0→final de cima para baixo, stagger 0.15s.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚙️  FUNCIONALIDADES TÉCNICAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tooltips de termos técnicos:
+  Estrutura HTML: <span class="term-wrap">TERMO
+  <span class="info-icon">i<span class="tooltip-box">EXPLICAÇÃO
+  </span></span></span>. CSS puro via :hover. Position absolute,
+  z-index 9999, pointer-events none no tooltip.
+
+Validação em tempo real:
+  Campos obrigatórios (1,2,3,4,5,15,20): border vermelho --accent-5
+  ao blur se vazio + mensagem inline abaixo.
+  Botão "Gerar recomendação" desabilitado até todos obrigatórios OK.
+  Reavaliar estado do botão a cada input/change.
+
+Campos condicionais:
+  Segmento "Outro" → textarea slide-down.
+  Site "Não" → aviso --accent-5 slide-down.
+  Modo avançado toggle → bloco 4 slide-down.
+
+Cálculos em tempo real (durante preenchimento):
+  CPA máximo = ticket × (margem% / 100) × 0.30. Exibir sob campo 3.
+  Investimento mínimo = meta_clientes × CPA máximo. Exibir sob campo 5.
+  Ambos atualizam ao mudar campos relacionados.
+
+Histórico (localStorage, key 'growthlab_history'):
+  Salvar até 5 simulações: { data, segmento, orcamento, topPlataforma }.
+  Ícone de relógio na navbar abre modal com lista.
+  Cada item: data formatada + segmento + orçamento + top plataforma.
+  Botão "Recarregar" preenche o formulário com aquela simulação.
+
+Export PDF:
+  @media print: ocultar navbar, coluna esquerda, footer, decorativos,
+  post-its. Exibir apenas o resultado formatado. Título impresso:
+  "GrowthLab — Plano de Mídia · [data atual]"
+
+Contador animado KPIs:
+  requestAnimationFrame, 1.5s, easeOutCubic, de 0 ao valor final.
+  Para valores em R$: formatação com toLocaleString('pt-BR').
+  Para ROI e %: sufixo dinâmico após animação.
+
+Smooth scroll:
+  Todos os links de navegação: behavior 'smooth', offset -80px (navbar).
+
+IntersectionObserver:
+  threshold 0.15. Ao entrar: adiciona classe 'visible' que aplica
+  opacity 1 e translateY 0. Estado inicial: opacity 0 translateY 24px.
+  Cada filho do card com animation-delay incremental de 0.05s.
+
+Responsivo — breakpoints:
+  1280px+: layout completo 2 colunas
+  1024px: colunas ligeiramente reduzidas
+  768px: coluna única, resultado abaixo do formulário
+  480px: padding reduzido, fonte H1 menor, cards empilhados
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔧  ESPECIFICAÇÕES TÉCNICAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+- Arquivo único .html — CSS em <style>, JS em <script>
+- Zero dependências exceto Google Fonts (via @import ou link)
+- Canvas API puro para todos os gráficos (sem Chart.js, D3, etc.)
+- Vanilla JavaScript — sem React, Vue, jQuery
+- CSS: variáveis custom + flexbox + grid nativos
+- HTML5 semântico: <nav> <main> <section> <article> <footer>
+- Meta tags: charset, viewport, description, og:title, og:description
+- Favicon via <link rel="icon" href="data:image/svg+xml,..."> inline
+- Sem console.error em produção (try/catch em todas as chamadas)
+- Animações apenas via transform e opacity (sem layout thrashing)
+- Compatível: Chrome, Firefox, Safari, Edge (últimas 2 versões)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✏️  PREENCHER ANTES DE USAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[ ] Nome do especialista (aparece no CTA WhatsApp)
+[ ] Número WhatsApp (formato internacional: 5511999999999)
+[ ] Texto "Sobre o projeto" no footer (2-3 frases)
+[ ] Texto CTA do botão WhatsApp (manter padrão ou personalizar)

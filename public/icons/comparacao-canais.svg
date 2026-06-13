@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Pole -->
+  <rect x="30" y="10" width="4" height="44" rx="2" fill="#1D9BC7"/>
+  <!-- Base -->
+  <rect x="20" y="52" width="24" height="4" rx="2" fill="#1D9BC7"/>
+  <!-- Beam -->
+  <path d="M10 22 L54 22" stroke="#1D9BC7" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Left pan rope -->
+  <path d="M16 22 L16 32" stroke="#EA6D56" stroke-width="2" stroke-linecap="round"/>
+  <!-- Left pan -->
+  <path d="M8 34 Q16 38 24 34" stroke="#EA6D56" stroke-width="2.5" stroke-linecap="round" fill="#EA6D56" fill-opacity="0.2"/>
+  <!-- Right pan rope -->
+  <path d="M48 22 L48 36" stroke="#EA6D56" stroke-width="2" stroke-linecap="round"/>
+  <!-- Right pan (lower) -->
+  <path d="M40 38 Q48 42 56 38" stroke="#EA6D56" stroke-width="2.5" stroke-linecap="round" fill="#EA6D56" fill-opacity="0.2"/>
+  <!-- Left coin -->
+  <circle cx="16" cy="31" r="4" fill="#EA6D56" opacity="0.5"/>
+  <!-- Right coins -->
+  <circle cx="48" cy="35" r="4" fill="#EA6D56" opacity="0.6"/>
+  <circle cx="48" cy="28" r="3" fill="#EA6D56" opacity="0.35"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Lightbulb body -->
+  <path d="M32 10 C22 10 16 17 16 25 C16 31 19 36 24 39 L24 46 L40 46 L40 39 C45 36 48 31 48 25 C48 17 42 10 32 10 Z" stroke="#EA6D56" stroke-width="2.5" fill="#EA6D56" fill-opacity="0.15"/>
+  <!-- Base bands -->
+  <line x1="24" y1="49" x2="40" y2="49" stroke="#EA6D56" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="26" y1="53" x2="38" y2="53" stroke="#EA6D56" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Sparkle top right -->
+  <path d="M46 14 L47.5 10 L49 14 L53 15.5 L49 17 L47.5 21 L46 17 L42 15.5 Z" fill="#1D9BC7" opacity="0.9"/>
+  <!-- Sparkle small -->
+  <path d="M52 24 L53 22 L54 24 L56 25 L54 26 L53 28 L52 26 L50 25 Z" fill="#1D9BC7" opacity="0.7"/>
+  <!-- Filament line -->
+  <path d="M27 32 L32 26 L37 32" stroke="#EA6D56" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

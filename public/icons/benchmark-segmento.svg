@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Chart line -->
+  <polyline points="8,48 20,36 30,40 42,22 54,14" stroke="#1D9BC7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Dots on line -->
+  <circle cx="8" cy="48" r="3" fill="#1D9BC7"/>
+  <circle cx="20" cy="36" r="3" fill="#1D9BC7"/>
+  <circle cx="30" cy="40" r="3" fill="#1D9BC7"/>
+  <circle cx="42" cy="22" r="3" fill="#1D9BC7"/>
+  <circle cx="54" cy="14" r="3" fill="#1D9BC7"/>
+  <!-- Reference/benchmark dashed line -->
+  <line x1="8" y1="34" x2="54" y2="34" stroke="#EA6D56" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <!-- Alert flag at benchmark line -->
+  <circle cx="54" cy="34" r="5" fill="#EA6D56"/>
+  <line x1="54" y1="31" x2="54" y2="37" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="54" cy="38" r="1" fill="white"/>
+</svg>
